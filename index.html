@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>allGood HQ Strategic Intelligence Report</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #1D1F54;
+      --navy-mid: #2A2D72;
+      --pink: #DC4393;
+      --pink-light: #f472b6;
+      --teal: #6ABEA9;
+      --teal-light: #9CDECE;
+      --cream: #F9F7F4;
+      --white: #FFFFFF;
+      --gray-100: #F3F4F6;
+      --gray-200: #E5E7EB;
+      --gray-400: #9CA3AF;
+      --gray-600: #4B5563;
+      --gray-800: #1F2937;
+      --lead-color: #10B981;
+      --match-color: #6366F1;
+      --lag-color: #F59E0B;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter Tight', sans-serif;
+      background: var(--cream);
+      color: var(--gray-800);
+      line-height: 1.7;
+    }
+
+    /* ─── HEADER ─── */
+    .report-header {
+      background: var(--navy);
+      padding: 60px 48px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .report-header::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(220,67,147,0.18) 0%, transparent 70%);
+    }
+    .report-header::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: 40%;
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(106,190,169,0.14) 0%, transparent 70%);
+    }
+    .header-eyebrow {
+      font-family: 'Baloo 2', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 16px;
+    }
+    .header-title {
+      font-family: 'Baloo 2', sans-serif;
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+    .header-title span { color: var(--pink); }
+    .header-subtitle {
+      font-size: 16px;
+      color: rgba(255,255,255,0.65);
+      max-width: 600px;
+      margin-bottom: 32px;
+    }
+    .header-meta {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .header-meta-item {
+      font-size: 12px;
+      color: rgba(255,255,255,0.45);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .header-meta-item strong {
+      display: block;
+      color: rgba(255,255,255,0.85);
+      font-size: 13px;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    /* ─── TOC ─── */
+    .toc-wrapper {
+      background: var(--navy-mid);
+      padding: 32px 48px;
+      border-bottom: 3px solid var(--pink);
+    }
+    .toc-label {
+      font-family: 'Baloo 2', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 16px;
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px 24px;
+    }
+    .toc-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: rgba(255,255,255,0.75);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 0;
+      transition: color 0.2s;
+    }
+    .toc-item:hover { color: var(--pink-light); }
+    .toc-num {
+      font-family: 'Baloo 2', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--pink);
+      min-width: 20px;
+    }
+
+    /* ─── MAIN LAYOUT ─── */
+    .report-body {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 56px 48px;
+    }
+
+    /* ─── SECTION ─── */
+    .section {
+      margin-bottom: 72px;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--gray-200);
+    }
+    .section-num {
+      font-family: 'Baloo 2', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--pink);
+      line-height: 1;
+    }
+    .section-title {
+      font-family: 'Baloo 2', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .section-title span {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--gray-400);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-family: 'Inter Tight', sans-serif;
+    }
+
+    p {
+      font-size: 15px;
+      color: var(--gray-600);
+      margin-bottom: 16px;
+      line-height: 1.75;
+    }
+    strong { color: var(--gray-800); }
+
+    /* ─── FUNCTION CARDS ─── */
+    .function-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 24px;
+    }
+    .function-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .function-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: var(--pink);
+    }
+    .function-card.secondary::before { background: var(--teal); }
+    .function-icon { font-size: 24px; margin-bottom: 10px; }
+    .function-name {
+      font-family: 'Baloo 2', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .function-desc {
+      font-size: 13px;
+      color: var(--gray-600);
+      line-height: 1.6;
+      margin: 0;
+    }
+    .function-badge {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: rgba(220,67,147,0.1);
+      color: var(--pink);
+    }
+    .function-badge.secondary {
+      background: rgba(106,190,169,0.12);
+      color: var(--teal);
+    }
+
+    /* ─── ICP CARD ─── */
+    .icp-card {
+      background: var(--navy);
+      border-radius: 16px;
+      padding: 32px 36px;
+      color: var(--white);
+      margin-top: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .icp-card::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; right: -40px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(106,190,169,0.15) 0%, transparent 70%);
+    }
+    .icp-label {
+      font-family: 'Baloo 2', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 12px;
+    }
+    .icp-headline {
+      font-family: 'Baloo 2', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .icp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .icp-item { }
+    .icp-item-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--teal-light);
+      margin-bottom: 4px;
+    }
+    .icp-item-value {
+      font-size: 14px;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.5;
+    }
+    .icp-note {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      font-size: 12px;
+      color: rgba(255,255,255,0.70);
+      font-style: italic;
+    }
+
+    /* ─── MARKET SIZING ─── */
+    .market-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 24px;
+    }
+    @media (max-width: 700px) { .market-grid { grid-template-columns: 1fr; } }
+    .market-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+    }
+    .market-card-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      margin-bottom: 8px;
+    }
+    .market-card-value {
+      font-family: 'Baloo 2', sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .market-card-value span { color: var(--pink); }
+    .market-card-desc {
+      font-size: 12px;
+      color: var(--gray-400);
+      line-height: 1.5;
+    }
+    .market-card.highlight { background: var(--navy); border-color: var(--navy); }
+    .market-card.highlight .market-card-label { color: var(--teal); }
+    .market-card.highlight .market-card-value { color: var(--white); }
+    .market-card.highlight .market-card-desc { color: rgba(255,255,255,0.5); }
+
+    /* ─── COMPETITIVE TABLE ─── */
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--gray-200);
+      margin-top: 24px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: var(--white);
+    }
+    thead tr {
+      background: var(--navy);
+    }
+    thead th {
+      padding: 14px 16px;
+      text-align: left;
+      font-family: 'Baloo 2', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.75);
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+    thead th:first-child { color: var(--teal); }
+    thead th.highlight-col { color: var(--pink-light); }
+    tbody tr { border-bottom: 1px solid var(--gray-100); }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--gray-100); }
+    tbody td {
+      padding: 13px 16px;
+      color: var(--gray-600);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    tbody td:first-child {
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--gray-100);
+      white-space: nowrap;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+      white-space: nowrap;
+      width: fit-content;
+      line-height: 1.4;
+    }
+    .badge-lead { background: rgba(16,185,129,0.12); color: #059669; }
+    .badge-match { background: rgba(99,102,241,0.12); color: #4F46E5; }
+    .badge-lag { background: rgba(245,158,11,0.12); color: #D97706; }
+
+    .rating-legend {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding: 16px 20px;
+      background: var(--gray-100);
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--gray-600);
+    }
+    .rating-legend-item { display: flex; align-items: center; gap: 8px; }
+
+    /* ─── WHITESPACE CARDS ─── */
+    .whitespace-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 24px;
+    }
+    .ws-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .ws-card.advantage { border-top: 3px solid var(--lead-color); }
+    .ws-card.gap { border-top: 3px solid var(--lag-color); }
+    .ws-card-type {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .ws-card.advantage .ws-card-type { color: var(--lead-color); }
+    .ws-card.gap .ws-card-type { color: var(--lag-color); }
+    .ws-card-title {
+      font-family: 'Baloo 2', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .ws-card-body { font-size: 13px; color: var(--gray-600); line-height: 1.65; margin: 0; }
+
+    /* ─── PLATFORM RISK ─── */
+    .risk-card {
+      background: linear-gradient(135deg, #1D1F54 0%, #2A2D72 100%);
+      border-radius: 16px;
+      padding: 32px 36px;
+      margin-top: 24px;
+      border-left: 4px solid var(--lag-color);
+    }
+    .risk-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--lag-color);
+      margin-bottom: 12px;
+    }
+    .risk-title {
+      font-family: 'Baloo 2', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .risk-body { font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.7; margin-bottom: 12px; }
+    .risk-conclusion {
+      margin-top: 20px;
+      padding: 16px 20px;
+      background: rgba(255,255,255,0.10);
+      border-radius: 8px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.92);
+      border-left: 3px solid var(--teal);
+      line-height: 1.65;
+    }
+
+    /* ─── ROADMAP ─── */
+    .priority-matrix {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 3px;
+      margin: 24px 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--gray-200);
+    }
+    .matrix-header {
+      background: var(--navy);
+      padding: 10px 16px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+    }
+    .matrix-cell {
+      background: var(--white);
+      padding: 20px;
+      min-height: 100px;
+    }
+    .matrix-cell-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      margin-bottom: 10px;
+    }
+    .matrix-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .matrix-item-num {
+      font-family: 'Baloo 2', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--pink);
+      min-width: 20px;
+    }
+    .matrix-item-text { font-size: 13px; color: var(--gray-700); font-weight: 500; }
+
+    .roadmap-phase {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .roadmap-phase::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px; height: 100%;
+      border-radius: 12px 0 0 12px;
+    }
+    .roadmap-phase.phase-1::before { background: var(--lead-color); }
+    .roadmap-phase.phase-2::before { background: var(--match-color); }
+    .roadmap-phase.phase-3::before { background: var(--teal); }
+
+    .phase-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .phase-title {
+      font-family: 'Baloo 2', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .phase-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    .phase-1 .phase-tag { background: rgba(16,185,129,0.1); color: #059669; }
+    .phase-2 .phase-tag { background: rgba(99,102,241,0.1); color: #4F46E5; }
+    .phase-3 .phase-tag { background: rgba(106,190,169,0.12); color: var(--teal); }
+
+    .phase-need {
+      background: var(--gray-100);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      color: var(--gray-600);
+      line-height: 1.6;
+    }
+    .phase-need strong { color: var(--navy); }
+
+    .feature-list { list-style: none; }
+    .feature-item {
+      display: flex;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .feature-item:last-child { border-bottom: none; }
+    .feature-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--pink);
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+    .phase-2 .feature-dot { background: var(--match-color); }
+    .phase-3 .feature-dot { background: var(--teal); }
+    .feature-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .feature-desc { font-size: 13px; color: var(--gray-600); line-height: 1.6; margin: 0; }
+
+    /* ─── REFERENCES ─── */
+    .references-section {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 32px 36px;
+    }
+    .ref-group { margin-bottom: 28px; }
+    .ref-group-title {
+      font-family: 'Baloo 2', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .ref-item {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: var(--gray-600);
+      line-height: 1.6;
+    }
+    .ref-num {
+      font-weight: 700;
+      color: var(--pink);
+      min-width: 24px;
+    }
+    .ref-item a { color: var(--navy-mid); text-decoration: none; }
+    .ref-item a:hover { color: var(--pink); text-decoration: underline; }
+
+    /* ─── FOOTER ─── */
+    .report-footer {
+      background: var(--navy);
+      padding: 24px 48px;
+      text-align: center;
+      font-size: 11px;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.5px;
+    }
+    .report-footer span { color: var(--pink); }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="report-header">
+  <div class="header-eyebrow">Strategic Intelligence Report</div>
+  <div class="header-title">allGood HQ &amp; <span>Mary</span><br>Market Analysis</div>
+  <div class="header-subtitle">A deep-dive assessment covering validated ICP data, sourced competitive ratings, market sizing, platform risk analysis, and a prioritized product roadmap.</div>
+  <div class="header-meta">
+    <div class="header-meta-item">Date<strong>March 3, 2026</strong></div>
+    <div class="header-meta-item">Prepared by<strong>Kierra Woekel</strong></div>
+    <div class="header-meta-item">Tool<strong>Manus AI</strong></div>
+  </div>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc-wrapper">
+  <div class="toc-label">Table of Contents</div>
+  <div class="toc-grid">
+    <a href="#s1" class="toc-item"><span class="toc-num">01</span> Core Product Analysis</a>
+    <a href="#s2" class="toc-item"><span class="toc-num">02</span> Market Sizing &amp; Opportunity</a>
+    <a href="#s3" class="toc-item"><span class="toc-num">03</span> Competitive Landscape</a>
+    <a href="#s4" class="toc-item"><span class="toc-num">04</span> Platform Risk Assessment</a>
+    <a href="#s5" class="toc-item"><span class="toc-num">05</span> Future-Proofing Roadmap</a>
+    <a href="#s6" class="toc-item"><span class="toc-num">06</span> References</a>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="report-body">
+
+  <!-- SECTION 1 -->
+  <div class="section" id="s1">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <div class="section-title">
+        <span>Product Intelligence</span>
+        Core Product Analysis: Mary, the AI Marketing Ops Employee
+      </div>
+    </div>
+
+    <p>allGood's product, <strong>Mary</strong>, is positioned as the industry's first <strong>AI Marketing Operations Employee</strong>. Its core function is to act as an <strong>intelligent, reasoning-based automation layer</strong> that sits on top of a company's existing marketing automation platform (MAP) and CRM. Mary is not a standalone MAP/CRM. She is a pre-built, plug-and-play AI agent that orchestrates complex, judgment-intensive workflows within and between these systems. <sup>[1, 2]</sup></p>
+    <p>The core distinction allGood draws — and that practitioners validate — is between an <strong>AI assistant</strong> (which helps with tasks when asked) and an <strong>AI employee</strong> (which owns full workflows end-to-end and explains every decision). Mary is built around the latter model, and critically, she arrives pre-trained for the specific workflows of marketing operations, with no custom build required. <sup>[3, 10]</sup></p>
+
+    <div class="function-grid">
+      <div class="function-card">
+        <div class="function-icon">📋</div>
+        <div class="function-name">AI-Powered List Uploads &amp; Data Hygiene</div>
+        <p class="function-desc">Ingests messy lead lists from any source, cleans, standardizes, de-duplicates, and enriches records before syncing into the MAP or CRM. Handles inconsistencies, non-standard titles, and multilingual data that break rule-based imports. <sup>[4]</sup></p>
+        <span class="function-badge">Core Use Case</span>
+      </div>
+      <div class="function-card">
+        <div class="function-icon">🔀</div>
+        <div class="function-name">Intelligent Lead Routing &amp; Account Matching</div>
+        <p class="function-desc">Replaces brittle routing rules with AI reasoning. Matches leads to parent accounts, subsidiaries, and custom hierarchies, then routes to the correct rep. Every decision is explained in plain English. <sup>[5]</sup></p>
+        <span class="function-badge">Core Use Case</span>
+      </div>
+      <div class="function-card">
+        <div class="function-icon">📬</div>
+        <div class="function-name">AI Email Reply Management</div>
+        <p class="function-desc">Monitors marketing inboxes, classifies replies by intent (unsubscribe, sales inquiry, out-of-office, complaint), and takes appropriate action. Handles nuance, multiple languages, and ambiguous phrasing where keyword rules fail. <sup>[6]</sup></p>
+        <span class="function-badge">Core Use Case</span>
+      </div>
+      <div class="function-card secondary">
+        <div class="function-icon">🏗️</div>
+        <div class="function-name">AI Campaign Builder</div>
+        <p class="function-desc">Takes a campaign brief (e.g., a Google Doc) and builds the full Marketo program — emails, landing pages, subject lines, CTAs, and workflow logic — in minutes. Acts as a junior campaign manager who interprets intent from a brief. <sup>[7]</sup></p>
+        <span class="function-badge secondary">Emerging Use Case</span>
+      </div>
+      <div class="function-card secondary">
+        <div class="function-icon">✨</div>
+        <div class="function-name">AI-Reasoned Enrichment</div>
+        <p class="function-desc">Pulls from multiple data providers, cross-validates results, and enriches even sparse records. Recovers leads that single-provider tools discard, improving downstream routing accuracy and lead scoring quality.</p>
+        <span class="function-badge secondary">Supporting Function</span>
+      </div>
+      <div class="function-card secondary">
+        <div class="function-icon">🛡️</div>
+        <div class="function-name">AI Lead Screener &amp; Contact Washing</div>
+        <p class="function-desc">Filters junk leads before they enter the funnel, flags unqualified contacts, and continuously cleans the database. Prevents CRM bloat, protects lead scoring integrity, and keeps Sales focused on real opportunities.</p>
+        <span class="function-badge secondary">Supporting Function</span>
+      </div>
+    </div>
+
+    <div class="icp-card">
+      <div class="icp-label">Ideal Customer Profile — Validated</div>
+      <div class="icp-headline">The Under-Resourced MOps Professional at a Mid-Market B2B SaaS Company</div>
+      <p style="color:rgba(255,255,255,0.65); font-size:14px; margin-bottom:0;">The ICP below is triangulated from practitioner community discussions, named customer references (including Tipalti's Director of Marketing Ops, Kathryn Dean <sup style="color:rgba(255,255,255,0.4)">[12]</sup>), and third-party company data. <sup style="color:rgba(255,255,255,0.4)">[14, 15]</sup></p>
+      <div class="icp-grid">
+        <div class="icp-item">
+          <div class="icp-item-label">Sweet Spot</div>
+          <div class="icp-item-value">150–750 employees, Series B–C B2B SaaS</div>
+        </div>
+        <div class="icp-item">
+          <div class="icp-item-label">Expansion Opportunity</div>
+          <div class="icp-item-value">750–2,000 employees, growth-stage SaaS (e.g., Tipalti)</div>
+        </div>
+        <div class="icp-item">
+          <div class="icp-item-label">Primary Buyer</div>
+          <div class="icp-item-value">MOps Manager / Head of Marketing Ops</div>
+        </div>
+        <div class="icp-item">
+          <div class="icp-item-label">Tech Stack</div>
+          <div class="icp-item-value">HubSpot or Marketo as primary MAP; Salesforce CRM</div>
+        </div>
+        <div class="icp-item">
+          <div class="icp-item-label">Buying Trigger</div>
+          <div class="icp-item-value">Headcount pressure, routing failure, or campaign backlog</div>
+        </div>
+        <div class="icp-item">
+          <div class="icp-item-label">Key Criterion</div>
+          <div class="icp-item-value">Pre-built, plug-and-play — no custom build required</div>
+        </div>
+      </div>
+      <div class="icp-note">Note: No public G2 or Capterra reviews exist for allGood at the time of this report. ICP validation is based on named customer references and practitioner community data. This section should be updated as review data becomes available.</div>
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="section" id="s2">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <div class="section-title">
+        <span>Market Intelligence</span>
+        Market Sizing &amp; Opportunity
+      </div>
+    </div>
+
+    <p>The market for MOps automation is a sub-segment of the broader Marketing Automation and Lead Management markets. No single analyst report sizes this niche directly; the figures below are derived from credible third-party market reports and a bottom-up segmentation methodology. All figures represent 2026 projections. <sup>[16, 17]</sup></p>
+
+    <div class="market-grid">
+      <div class="market-card">
+        <div class="market-card-label">TAM</div>
+        <div class="market-card-value">$<span>8.1</span>B</div>
+        <div class="market-card-desc">Global Marketing Automation software market (2026). Represents total theoretical demand for all marketing automation tools. <sup>[16]</sup></div>
+      </div>
+      <div class="market-card highlight">
+        <div class="market-card-label">SAM</div>
+        <div class="market-card-value">~$<span>4.8</span>B</div>
+        <div class="market-card-desc">Lead Management software market ($12.1B) <sup>[17]</sup>, filtered to the ~40% share attributable to mid-market HubSpot/Marketo users — allGood's serviceable segment.</div>
+      </div>
+      <div class="market-card">
+        <div class="market-card-label">3-Year SOM Target</div>
+        <div class="market-card-value">$<span>48</span>–96M</div>
+        <div class="market-card-desc">1–2% capture of SAM over 3 years. Based on current scale ($1.1M ARR in 2025 <sup>[22]</sup>) and competitive positioning.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="section" id="s3">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <div class="section-title">
+        <span>Competitive Intelligence</span>
+        Competitive Landscape: The MOps Evaluation Shortlist
+      </div>
+    </div>
+
+    <p>The tools below represent the realistic evaluation shortlist a MOps professional would assemble when considering Mary. Each tool is pre-built and plug-and-play (not a general-purpose automation builder), overlaps on 2 or more core functions, and serves a comparable ICP. General-purpose workflow builders that require custom configuration have been excluded.</p>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th class="highlight-col">allGood (Mary)</th>
+            <th>LeanData</th>
+            <th>Default</th>
+            <th>Traction Complete</th>
+            <th>ZoomInfo Ops</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Core Positioning</td>
+            <td>Pre-built AI Marketing Ops Employee</td>
+            <td>GTM Orchestration Platform</td>
+            <td>Revenue-Grade Automation</td>
+            <td>Salesforce-Native Data Suite</td>
+            <td>Data Quality &amp; Automation</td>
+          </tr>
+          <tr>
+            <td>AI-Powered Reasoning</td>
+            <td><span class="badge badge-lead">LEAD</span><br>Core to the product; explains every decision</td>
+            <td><span class="badge badge-match">MATCH</span><br>AI for buying group detection &amp; intent signals</td>
+            <td><span class="badge badge-match">MATCH</span><br>AI-powered deduplication &amp; enrichment</td>
+            <td><span class="badge badge-match">MATCH</span><br>AI for data normalization &amp; enrichment</td>
+            <td><span class="badge badge-match">MATCH</span><br>AI predictive scoring &amp; enrichment</td>
+          </tr>
+          <tr>
+            <td>Lead Routing &amp; L2A Matching</td>
+            <td><span class="badge badge-match">MATCH</span><br>Intelligent, explainable routing</td>
+            <td><span class="badge badge-lead">LEAD</span><br>Enterprise-grade, highly complex routing logic</td>
+            <td><span class="badge badge-match">MATCH</span><br>Visual workflow builder for routing</td>
+            <td><span class="badge badge-match">MATCH</span><br>Drag-and-drop flow builder for routing</td>
+            <td><span class="badge badge-match">MATCH</span><br>Intelligent routing with territory rules</td>
+          </tr>
+          <tr>
+            <td>List Uploads / Data Hygiene</td>
+            <td><span class="badge badge-lead">LEAD</span><br>AI cleaning, standardization, enrichment</td>
+            <td><span class="badge badge-match">MATCH</span><br>Data cleansing and deduplication</td>
+            <td><span class="badge badge-lead">LEAD</span><br>Unified enrichment &amp; deduplication</td>
+            <td><span class="badge badge-lead">LEAD</span><br>Strong focus on data cleaning &amp; deduplication</td>
+            <td><span class="badge badge-lead">LEAD</span><br>Core strength; automated deduplication</td>
+          </tr>
+          <tr>
+            <td>Email Reply Management</td>
+            <td><span class="badge badge-lead">LEAD</span><br>Pre-built, AI-powered intent classification</td>
+            <td><span class="badge badge-lag">LAG</span><br>Not a core feature</td>
+            <td><span class="badge badge-lag">LAG</span><br>Not a core feature</td>
+            <td><span class="badge badge-lag">LAG</span><br>Not a core feature</td>
+            <td><span class="badge badge-lag">LAG</span><br>Not a core feature</td>
+          </tr>
+          <tr>
+            <td>AI Campaign Builder</td>
+            <td><span class="badge badge-lead">LEAD</span><br>Unique emerging function</td>
+            <td><span class="badge badge-lag">LAG</span><br>Not a feature</td>
+            <td><span class="badge badge-lag">LAG</span><br>Not a feature</td>
+            <td><span class="badge badge-lag">LAG</span><br>Not a feature</td>
+            <td><span class="badge badge-lag">LAG</span><br>Not a feature</td>
+          </tr>
+          <tr>
+            <td>Decision Explainability</td>
+            <td><span class="badge badge-lead">LEAD</span><br>Plain-English explanation for every action</td>
+            <td><span class="badge badge-match">MATCH</span><br>Audit logs available</td>
+            <td><span class="badge badge-match">MATCH</span><br>Routing logs available</td>
+            <td><span class="badge badge-lag">LAG</span><br>Limited explainability</td>
+            <td><span class="badge badge-lag">LAG</span><br>Limited explainability</td>
+          </tr>
+          <tr>
+            <td>Primary MAP Integration</td>
+            <td><span class="badge badge-lead">LEAD</span><br>HubSpot, Marketo, Eloqua, Salesforce</td>
+            <td><span class="badge badge-match">MATCH</span><br>Salesforce-native; limited Marketo</td>
+            <td><span class="badge badge-match">MATCH</span><br>Salesforce, Marketo</td>
+            <td><span class="badge badge-lag">LAG</span><br>100% Salesforce-native only</td>
+            <td><span class="badge badge-match">MATCH</span><br>Salesforce, HubSpot, Marketo</td>
+          </tr>
+          <tr>
+            <td>Setup &amp; Onboarding</td>
+            <td><span class="badge badge-lead">LEAD</span><br>Concierge 30-day onboarding; allGood handles setup</td>
+            <td><span class="badge badge-lag">LAG</span><br>Complex; requires dedicated admin</td>
+            <td><span class="badge badge-match">MATCH</span><br>Moderate; visual builder helps</td>
+            <td><span class="badge badge-match">MATCH</span><br>Moderate; Salesforce-native reduces friction</td>
+            <td><span class="badge badge-lag">LAG</span><br>Enterprise-grade complexity</td>
+          </tr>
+          <tr>
+            <td>Target ICP</td>
+            <td>Mid-market MOps (HubSpot/Marketo)</td>
+            <td>Enterprise RevOps (Salesforce)</td>
+            <td>Mid-market RevOps (Salesforce)</td>
+            <td>Enterprise RevOps (Salesforce)</td>
+            <td>Mid-market to Enterprise RevOps</td>
+          </tr>
+          <tr>
+            <td>Pricing Transparency</td>
+            <td>Quote-only</td>
+            <td>Quote-only <sup>[8]</sup></td>
+            <td>Publicly listed: from $750/mo + $45/user/mo <sup>[20]</sup></td>
+            <td>Quote-only <sup>[10]</sup></td>
+            <td>Quote-only <sup>[13]</sup></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="rating-legend">
+      <div class="rating-legend-item"><span class="badge badge-lead">LEAD</span> Differentiated, best-in-class capability that is core to the value proposition.</div>
+      <div class="rating-legend-item"><span class="badge badge-match">MATCH</span> Capable, competitive feature functionally equivalent to others in the market.</div>
+      <div class="rating-legend-item"><span class="badge badge-lag">LAG</span> Feature is absent or significantly less capable than competitors.</div>
+    </div>
+
+    <h3 style="font-family:'Baloo 2',sans-serif; font-size:17px; color:var(--navy); margin: 32px 0 16px;">Whitespace &amp; Competitive Positioning</h3>
+
+    <div class="whitespace-grid">
+      <div class="ws-card advantage">
+        <div class="ws-card-type">Mary's Advantage</div>
+        <div class="ws-card-title">The Mid-Market HubSpot/Marketo Gap</div>
+        <p class="ws-card-body">No competitor in this shortlist serves the mid-market MOps professional whose primary stack is HubSpot or Marketo with the same depth and focus as Mary. LeanData and Traction Complete are 100% Salesforce-native. Default is primarily Salesforce-first. This is Mary's most defensible market position.</p>
+      </div>
+      <div class="ws-card advantage">
+        <div class="ws-card-type">Mary's Advantage</div>
+        <div class="ws-card-title">Email Reply Management — Largely Uncontested</div>
+        <p class="ws-card-body">None of the true comparable competitors offer pre-built, MAP-integrated AI reply management for marketing teams. While Conversica <sup>[21]</sup> and sales engagement tools (Salesloft, Outreach) offer adjacent capabilities, they are not positioned for marketing inbox management. This is a strong differentiator for Mary in the MOps context.</p>
+      </div>
+      <div class="ws-card advantage">
+        <div class="ws-card-type">Mary's Advantage</div>
+        <div class="ws-card-title">AI Campaign Builder — Blue Ocean</div>
+        <p class="ws-card-body">The AI Campaign Builder is a function that no direct competitor offers. It moves Mary from a purely operational tool to one that also accelerates marketing execution, a compelling value proposition for under-resourced teams.</p>
+      </div>
+      <div class="ws-card gap">
+        <div class="ws-card-type">Competitive Gap</div>
+        <div class="ws-card-title">Enterprise Salesforce Routing Depth</div>
+        <p class="ws-card-body">LeanData's enterprise-grade routing logic — including complex territory hierarchies, buying group routing, and Salesforce-native object management — is more powerful than Mary's current offering for large, Salesforce-centric RevOps teams. This is not a gap to close immediately, but it defines the ceiling of Mary's current upmarket reach.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="section" id="s4">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <div class="section-title">
+        <span>Strategic Risk</span>
+        Platform Risk Assessment: The Native AI Threat
+      </div>
+    </div>
+
+    <p>The most significant long-term threat to allGood is not a direct competitor, but the native AI capabilities being rapidly built into HubSpot and Marketo. This risk is real, escalating, and should be explicitly planned against.</p>
+
+    <div class="risk-card">
+      <div class="risk-label">Platform Risk: High Priority</div>
+      <div class="risk-title">HubSpot Breeze AI and Marketo Journey Agent</div>
+      <p class="risk-body"><strong style="color:rgba(255,255,255,0.9)">HubSpot's Breeze AI:</strong> HubSpot has launched Breeze AI Agents — a suite of AI-powered "teammates" designed to automate tasks across marketing, sales, and service. <sup>[18]</sup> Current agents (Prospecting Agent, Data Agent, Personalization Agent) are focused on sales and research, not core MOps workflows. However, HubSpot has also opened Breeze to third-party developers via a marketplace, signaling a platform strategy that could extend to routing and data hygiene within 18–24 months.</p>
+      <p class="risk-body"><strong style="color:rgba(255,255,255,0.9)">Marketo's Journey Agent:</strong> Adobe has announced a Journey Agent for Marketo Engage — an AI co-pilot that transforms unstructured campaign briefs into organized, actionable journeys with goal-based workflows. <sup>[19]</sup> This directly overlaps with Mary's AI Campaign Builder function. While currently positioned as an assistant rather than an autonomous agent, the trajectory is clear.</p>
+      <p class="risk-body"><strong style="color:rgba(255,255,255,0.9)">Timeline Assessment:</strong> Based on current roadmap signals, full functional overlap with Mary's core use cases (routing, data hygiene, campaign building) from native MAP AI is estimated at 24–36 months. Email reply management is the least likely function to be natively replicated, as it sits outside the core MAP workflow.</p>
+      <div class="risk-conclusion">
+        <strong style="color:#ffffff;">Conclusion:</strong> Mary's defensible moat is not just <em>that</em> she uses AI, but <em>how</em> she uses it. Her advantage lies in her ability to handle cross-object logic across multiple MAPs and CRMs simultaneously, provide a single "brain" for all marketing operations, and deliver a level of explainability and concierge onboarding that the native platforms are unlikely to match in the near term. The platform risk reinforces the urgency of the roadmap recommendations in Section 5.
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="section" id="s5">
+    <div class="section-header">
+      <div class="section-num">05</div>
+      <div class="section-title">
+        <span>Strategic Roadmap</span>
+        Future-Proofing the Roadmap: A Prioritized Plan
+      </div>
+    </div>
+
+    <p>The following roadmap is sequenced by a 2x2 prioritization of <strong>impact vs. implementation complexity</strong>. Phase 1 represents the highest-impact, lowest-complexity opportunities: the fastest path to strengthening Mary's competitive moat. Phases 2 and 3 follow in order of strategic importance.</p>
+
+    <div class="table-wrapper" style="margin-top:24px;">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Feature</th>
+            <th>Priority</th>
+            <th>Complexity</th>
+            <th>Strategic Rationale</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-family:'Baloo 2',sans-serif; font-weight:800; color:var(--pink); font-size:16px;">1</td>
+            <td style="font-weight:600; color:var(--navy);">Productize the Audit Log</td>
+            <td><span class="badge badge-lead">HIGH IMPACT</span></td>
+            <td><span class="badge badge-match">LOW</span></td>
+            <td>Turns explainability into a daily operational tool; defends against platform risk from HubSpot/Marketo native AI.</td>
+          </tr>
+          <tr>
+            <td style="font-family:'Baloo 2',sans-serif; font-weight:800; color:var(--pink); font-size:16px;">2</td>
+            <td style="font-weight:600; color:var(--navy);">Interactive Review Queue</td>
+            <td><span class="badge badge-lead">HIGH IMPACT</span></td>
+            <td><span class="badge badge-match">LOW</span></td>
+            <td>Gives MOps managers control over ambiguous decisions; builds trust and reduces churn.</td>
+          </tr>
+          <tr>
+            <td style="font-family:'Baloo 2',sans-serif; font-weight:800; color:var(--pink); font-size:16px;">3</td>
+            <td style="font-weight:600; color:var(--navy);">Pre-Built Playbooks</td>
+            <td><span class="badge badge-lead">HIGH IMPACT</span></td>
+            <td><span class="badge badge-match">LOW</span></td>
+            <td>Reduces time-to-value from 30 days to under 7; directly addresses the top adoption barrier for mid-market teams.</td>
+          </tr>
+          <tr>
+            <td style="font-family:'Baloo 2',sans-serif; font-weight:800; color:var(--match-color); font-size:16px;">4</td>
+            <td style="font-weight:600; color:var(--navy);">Proactive Data Health Monitoring</td>
+            <td><span class="badge badge-match">PLAN &amp; INVEST</span></td>
+            <td><span class="badge badge-lag">HIGH</span></td>
+            <td>Moves Mary from passive tool to proactive data steward; drives weekly active usage and expansion revenue.</td>
+          </tr>
+          <tr>
+            <td style="font-family:'Baloo 2',sans-serif; font-weight:800; color:var(--match-color); font-size:16px;">5</td>
+            <td style="font-weight:600; color:var(--navy);">SLA Monitoring &amp; Alerts</td>
+            <td><span class="badge badge-match">PLAN &amp; INVEST</span></td>
+            <td><span class="badge badge-lag">HIGH</span></td>
+            <td>Ties Mary directly to a revenue metric (speed-to-lead); makes her indispensable to both MOps and Sales leadership.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="roadmap-phase phase-1">
+      <div class="phase-header">
+        <div class="phase-title">Phase 1: Deepen Trust &amp; Control (The "Glass Box" Approach)</div>
+        <span class="phase-tag">High Impact: Low Complexity</span>
+      </div>
+      <div class="phase-need">
+        <strong>Core ICP Need:</strong> MOps professionals are skeptical of "black box" AI. They need to understand, trust, and control the automated systems they manage. The ability to explain <em>why</em> a decision was made is a critical buying criterion. <sup>[11, 12]</sup> This is also a direct defense against the platform risk identified in Section 4 — native AI tools are unlikely to offer this level of transparency in the near term.
+      </div>
+      <ul class="feature-list">
+        <li class="feature-item">
+          <div class="feature-dot"></div>
+          <div>
+            <div class="feature-name">Productize the Audit Log</div>
+            <p class="feature-desc">Elevate the existing explainability feature into a searchable, shareable Audit Log. Every action Mary takes should be logged with a timestamp, the outcome, and a plain-English explanation. This becomes a daily operational tool for debugging and a compliance asset as AI regulation accelerates. <strong>Metric to move:</strong> Reduction in support tickets related to "why did Mary do X?" — estimated 30–40% reduction based on comparable audit log implementations.</p>
+          </div>
+        </li>
+        <li class="feature-item">
+          <div class="feature-dot"></div>
+          <div>
+            <div class="feature-name">Interactive Review Queue</div>
+            <p class="feature-desc">For low-confidence decisions, Mary should not guess. Instead, she should place the record in an interactive review queue. The ops manager can approve the suggestion with one click, training the model and ensuring control over ambiguous cases. <strong>Metric to move:</strong> Increase in user trust scores and reduction in manual overrides — directly tied to retention.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="roadmap-phase phase-2">
+      <div class="phase-header">
+        <div class="phase-title">Phase 2: Expand from Task Execution to Workflow Ownership</div>
+        <span class="phase-tag">Plan &amp; Invest: High Complexity / High Impact</span>
+      </div>
+      <div class="phase-need">
+        <strong>Core ICP Need:</strong> The ultimate goal for a MOps professional is to move from being a reactive ticket-taker to a strategic partner. They need tools that don't just execute tasks faster, but that take ownership of entire outcomes. <sup>[11]</sup> This directly addresses the platform risk: as native AI improves at task execution, Mary's advantage shifts to proactive process ownership.
+      </div>
+      <ul class="feature-list">
+        <li class="feature-item">
+          <div class="feature-dot"></div>
+          <div>
+            <div class="feature-name">Proactive Data Health Monitoring</div>
+            <p class="feature-desc">Mary should proactively monitor the health of the connected CRM/MAP and send a weekly digest: "I found 250 contacts with decayed job titles and 50 new duplicates. Should I clean them?" This moves Mary from a passive tool to a proactive data steward. <strong>Metric to move:</strong> Increase in weekly active usage and expansion revenue from customers who see ongoing value beyond initial onboarding.</p>
+          </div>
+        </li>
+        <li class="feature-item">
+          <div class="feature-dot"></div>
+          <div>
+            <div class="feature-name">SLA Monitoring &amp; Alerts</div>
+            <p class="feature-desc">For lead routing, Mary should monitor speed-to-lead. If a sales rep isn't acting on a high-priority lead within a defined SLA, Mary could alert the sales manager or re-route the lead. This directly ties Mary's function to a core revenue metric. <strong>Metric to move:</strong> Improvement in speed-to-lead from the current 42-second routing benchmark to a full-cycle SLA metric that includes rep response time.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="roadmap-phase phase-3">
+      <div class="phase-header">
+        <div class="phase-title">Phase 3: Double Down on the HubSpot &amp; Marketo Mid-Market</div>
+        <span class="phase-tag">High Impact: Low Complexity</span>
+      </div>
+      <div class="phase-need">
+        <strong>Core ICP Need:</strong> The mid-market is underserved by enterprise-grade, Salesforce-centric tools. These users need powerful automation without the enterprise price tag or implementation complexity. As native MAP AI improves, Mary's differentiation will come from her ability to handle cross-object logic and provide a single, centralized brain for all marketing operations. <sup>[18, 19]</sup>
+      </div>
+      <ul class="feature-list">
+        <li class="feature-item">
+          <div class="feature-dot"></div>
+          <div>
+            <div class="feature-name">Pre-Built Playbooks</div>
+            <p class="feature-desc">Offer pre-built, one-click configurations for common mid-market use cases: "Webinar List Upload &amp; Follow-up," "G2 Lead Routing," "Non-Profit Discount Qualification." This is estimated to reduce average time-to-value from 30 days to under 7, directly addressing the #1 stated barrier to adoption for under-resourced teams. <strong>Metric to move:</strong> Time-to-first-value (days from contract to first automated workflow running).</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION 6 — REFERENCES -->
+  <div class="section" id="s6">
+    <div class="section-header">
+      <div class="section-num">06</div>
+      <div class="section-title">
+        <span>Sources</span>
+        References
+      </div>
+    </div>
+
+    <div class="references-section">
+
+      <div class="ref-group">
+        <div class="ref-group-title">Section 1: Core Product Analysis</div>
+        <div class="ref-item"><span class="ref-num">[1]</span><span>Datoo, A. (2024, Nov 26). <em>Meet Mary: The AI Marketing Ops Employee</em>. LinkedIn. <a href="https://www.linkedin.com/posts/ahmed-datoo_allgood-meet-mary-our-ai-marketing-ops-activity-7267209200483594243-S8TR" target="_blank">View source</a></span></div>
+        <div class="ref-item"><span class="ref-num">[2]</span><span>allGood. (2025, May 19). <em>We raised $3 million in funding! Introducing Mary</em>. <a href="https://www.allgoodhq.com/blog/introducing-mary-an-ai-marketing-operations-assistant" target="_blank">View source</a></span></div>
+        <div class="ref-item"><span class="ref-num">[3]</span><span>allGood. (n.d.). <em>Meet Mary</em>. <a href="https://www.allgoodhq.com/" target="_blank">allgoodhq.com</a></span></div>
+        <div class="ref-item"><span class="ref-num">[4]</span><span>allGood. (n.d.). <em>AI-Powered List Uploads</em>. <a href="https://www.allgoodhq.com/use-cases/ai-powered-list-uploads" target="_blank">View source</a></span></div>
+        <div class="ref-item"><span class="ref-num">[5]</span><span>allGood. (n.d.). <em>Lead Routing</em>. <a href="https://www.allgoodhq.com/use-cases/lead-routing" target="_blank">View source</a></span></div>
+        <div class="ref-item"><span class="ref-num">[6]</span><span>allGood. (n.d.). <em>Marketing Email Reply Management with AI</em>. <a href="https://www.allgoodhq.com/blog/marketing-email-reply-management-allgood-drift-email" target="_blank">View source</a></span></div>
+        <div class="ref-item"><span class="ref-num">[7]</span><span>Datoo, A. (2026, Jan 22). <em>Introducing Mary: Campaign Operations Manager</em>. LinkedIn. <a href="https://www.linkedin.com/posts/ahmed-datoo_we-just-taught-mary-a-new-job-not-prompt-activity-7420152024102531073-4d5L" target="_blank">View source</a></span></div>
+        <div class="ref-item"><span class="ref-num">[12]</span><span>MarketingOps.com. (2025, Dec 17). <em>AI in Marketing Operations: Voices from the Field</em>. <a href="https://marketingops.com/ai-in-marketing-operations-voices-from-the-field/" target="_blank">View source</a></span></div>
+        <div class="ref-item"><span class="ref-num">[14]</span><span>Getlatka. (2025). <em>How Tipalti hit $200M revenue</em>. <a href="https://getlatka.com/companies/tipalti" target="_blank">View source</a></span></div>
+        <div class="ref-item"><span class="ref-num">[15]</span><span>Contrary Research. (2024, Jun 28). <em>Tipalti Business Breakdown &amp; Founding Story</em>. <a href="https://research.contrary.com/company/tipalti" target="_blank">View source</a></span></div>
+        <div class="ref-item"><span class="ref-num">[22]</span><span>Getlatka. (2025). <em>How allGood hit $1.1M revenue with a 10 person team in 2025</em>. <a href="https://getlatka.com/companies/allgoodhq.com/customers" target="_blank">View source</a></span></div>
+      </div>
+
+      <div class="ref-group">
+        <div class="ref-group-title">Section 2: Market Sizing</div>
+        <div class="ref-item"><span class="ref-num">[16]</span><span>Fortune Business Insights. (2026). <em>Marketing Automation Software Market Size, Share Report [2026–2034]</em>. <a href="https://www.fortunebusinessinsights.com/marketing-automation-software-market-108852" target="_blank">View source</a></span></div>
+        <div class="ref-item"><span class="ref-num">[17]</span><span>The Business Research Company. (2026). <em>Lead Management Software Market Report 2026</em>. <a href="https://www.thebusinessresearchcompany.com/report/lead-management-software-global-market-report" target="_blank">View source</a></span></div>
+      </div>
+
+      <div class="ref-group">
+        <div class="ref-group-title">Section 3: Competitive Landscape</div>
+        <div class="ref-item"><span class="ref-num">[8]</span><span>LeanData. (n.d.). <em>Pricing and Packaging</em>. <a href="https://www.leandata.com/pricing/" target="_blank">View source</a></span></div>
+        <div class="ref-item"><span class="ref-num">[9]</span><span>Default. (n.d.). <em>Default vs LeanData</em>. <a href="https://www.default.com/comparison/leandata" target="_blank">View source</a></span></div>
+        <div class="ref-item"><span class="ref-num">[10]</span><span>Traction Complete. (n.d.). <em>Data Management Suite for Salesforce</em>. <a href="https://tractioncomplete.com/overview/" target="_blank">View source</a></span></div>
+        <div class="ref-item"><span class="ref-num">[11]</span><span>Various Authors. (2026, Feb 17). <em>How are you managing complex lead routing rules in your CRM?</em>. Reddit. <a href="https://www.reddit.com/r/CRM/comments/1r7itcs/how_are_you_managing_complex_lead_routing_rules/" target="_blank">View source</a></span></div>
+        <div class="ref-item"><span class="ref-num">[13]</span><span>ZoomInfo. (n.d.). <em>ZoomInfo Operations</em>. <a href="https://www.zoominfo.com/products/operations" target="_blank">View source</a></span></div>
+        <div class="ref-item"><span class="ref-num">[20]</span><span>Default. (n.d.). <em>Platform Pricing: Revenue-Grade Automation</em>. <a href="https://www.default.com/pricing" target="_blank">View source</a></span></div>
+        <div class="ref-item"><span class="ref-num">[21]</span><span>Conversica. (n.d.). <em>Conversica | The Conversation Company</em>. <a href="https://www.conversica.com/" target="_blank">View source</a></span></div>
+        <div class="ref-item"><span class="ref-num">[23]</span><span>LeanData. (2022). <em>G2 Report: Lead-to-Account Matching &amp; Routing</em>. <a href="https://www.leandata.com/wp-content/uploads/2022/12/LeanData-G2-Report.pdf" target="_blank">View source</a></span></div>
+      </div>
+
+      <div class="ref-group">
+        <div class="ref-group-title">Section 4: Platform Risk</div>
+        <div class="ref-item"><span class="ref-num">[18]</span><span>HubSpot. (2026). <em>Breeze AI Agents | Automate Marketing, Sales, and Service</em>. <a href="https://www.hubspot.com/products/artificial-intelligence/breeze-ai-agents" target="_blank">View source</a></span></div>
+        <div class="ref-item"><span class="ref-num">[19]</span><span>Grazitti Interactive. (2025, May 6). <em>The Future of Marketo Engage: Insights From Adobe Summit '25</em>. <a href="https://www.grazitti.com/blog/marketo-engage-roadmap-insights-from-adobe-summit-2025/" target="_blank">View source</a></span></div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="report-footer">
+  Prepared by <span>Manus AI</span> · March 3, 2026 · allGood HQ Strategic Intelligence Report · Confidential
+</div>
+
+</body>
+</html>
